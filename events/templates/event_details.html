@@ -1,0 +1,67 @@
+{% extends "main.html" %}
+{% load static %}
+
+{% block maincontent %}
+
+<section class="bg-gradient-to-r from-[#FFF6DB] to-[#FFFDF5] py-16">
+
+<div class="max-w-[900px] mx-auto bg-white shadow-xl rounded-xl overflow-hidden">
+
+    <!-- Event Image -->
+    <div class="relative w-full h-[350px]">
+        <img src="{{ event.image.url }}"
+             alt="{{ event.name }}"
+             class="w-full h-full object-cover">
+
+        <!-- Image overlay -->
+        <div class="absolute inset-0 bg-black/30"></div>
+    </div>
+
+    <!-- Event Content -->
+    <div class="p-10">
+
+        <!-- Title -->
+        <h1 class="text-4xl font-bold text-[#333333]">
+            {{ event.name }}
+        </h1>
+
+        <!-- Event Info -->
+        <div class="mt-4 space-y-2">
+
+            <p class="text-[#FFC953] font-semibold text-lg">
+                {{ event.date }} • {{ event.time }}
+            </p>
+
+            <p class="text-gray-600 flex items-center gap-2">
+                📍 {{ event.location }}
+            </p>
+
+            <p class="text-gray-500 text-sm">
+                Category: {{ event.category.name }}
+            </p>
+
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t my-6"></div>
+
+        <!-- Description -->
+        <div class="text-gray-600 leading-relaxed text-lg">
+            {{ event.description }}
+        </div>
+<br>
+        <!-- Button -->
+        <div class="mt-10">
+            <a href="{% url 'dashboard' %}"
+               class="inline-block bg-[#FFC953] text-[#333333] font-semibold px-8 py-3 rounded-lg hover:bg-[#f4b92e] transition shadow-md">
+                ← Back to Events
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+{% endblock maincontent %}

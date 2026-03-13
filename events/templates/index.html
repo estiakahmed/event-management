@@ -1,0 +1,159 @@
+{% extends "main.html" %}
+{% load static %}
+
+{% block title %}
+Home Page - Event Management
+{% endblock title %}
+
+{% block maincontent %}
+
+<!-- HERO SECTION -->
+<section class="relative">
+
+    <div 
+    class="bg-cover bg-center h-[250px] md:h-[350px] lg:h-[400px] relative"
+    style="background-image: url('{% static 'images/bg.jpg' %}');">
+
+        <div class="absolute inset-0 bg-black/60"></div>
+
+        <div class="relative z-10 flex flex-col items-center justify-center h-full text-white text-center px-4">
+
+            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">
+                EA <span class="text-[#FFC953]">EVENT</span> MANAGEMENT
+            </h1>
+
+            <p class="mt-4 text-sm sm:text-base md:text-lg">
+                Easy To Organize, Contact Us Today
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH SECTION -->
+<section class="bg-[#FFC953] py-8 md:py-12">
+
+    <div class="max-w-[1200px] mx-auto px-4">
+
+        <form method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+<!-- Search -->
+<div class="flex flex-col">
+<label class="text-[#333333] font-medium text-[12px] mb-1">Search Event</label>
+<input 
+type="text"
+name="search"
+value="{{ request.GET.search }}"
+placeholder="Enter event name"
+class="px-4 bg-white py-3 rounded-md outline-none shadow-md text-[#333333]">
+</div>
+
+<!-- Start Date -->
+<div class="flex flex-col">
+<label class="text-[#333333] font-medium text-[12px] mb-1">Start Date</label>
+<input 
+type="date"
+name="start_date"
+value="{{ request.GET.start_date }}"
+class="px-4 py-3 bg-white rounded-md outline-none shadow-md text-[#333333]">
+</div>
+
+<!-- End Date -->
+<div class="flex flex-col">
+<label class="text-[#333333] font-medium text-[12px] mb-1">End Date</label>
+<input 
+type="date"
+name="end_date"
+value="{{ request.GET.end_date }}"
+class="px-4 py-3 bg-white rounded-md outline-none shadow-md text-[#333333]">
+</div>
+
+<!-- Button -->
+<div class="flex flex-col justify-end">
+<button 
+type="submit"
+class="bg-[#333333] text-white px-6 py-3 rounded-md font-medium text-[12px] hover:bg-black transition">
+SEARCH NOW
+</button>
+</div>
+
+</form>
+
+    </div>
+
+</section>
+
+
+<!-- EVENTS SECTION -->
+<section class="max-w-[1200px] mx-auto px-4 py-12">
+
+<h1 class="text-2xl md:text-3xl font-bold text-[#333333] mb-8">
+Events To Participate
+</h1>
+
+{% for event in events %}
+
+<div class="bg-gray-100 rounded-lg shadow-md p-6 flex flex-col md:flex-row items-center gap-8 mb-6">
+
+    <!-- Image -->
+    <div class="relative w-full md:w-[260px] h-[220px] flex-shrink-0">
+
+        <img 
+            src="{{ event.image.url }}" 
+            alt="event"
+            class="w-full h-full object-cover rounded">
+
+        <!-- Date Badge -->
+        <div class="absolute top-4 left-4 bg-[#FFC953] text-white px-4 py-2 text-center rounded">
+
+            <p class="text-sm font-bold">
+                {{ event.date|date:"d M Y" }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 flex flex-col justify-center">
+
+        <!-- Event Name -->
+        <h2 class="text-xl md:text-2xl font-semibold text-[#333333]">
+            {{ event.name }}
+        </h2>
+
+        <!-- Category -->
+        <p class="text-[#FFC953] mt-2 font-medium">
+            {{ event.category.name }}
+        </p>
+
+        <!-- Description -->
+        <p class="text-gray-600 mt-4 leading-relaxed">
+            {{ event.description|truncatewords:25 }}
+        </p>
+
+        <!-- Button -->
+        <div class="mt-6">
+            <a href="{% url 'event_view' event.id %}">
+                <button class="bg-[#333333] text-white px-6 py-3 rounded-md hover:bg-black transition">
+                    View Details
+                </button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<p class="text-gray-500 text-center">No events available.</p>
+
+{% endfor %}
+
+</section>
+
+{% endblock maincontent %}

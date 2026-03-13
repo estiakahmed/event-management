@@ -1,0 +1,106 @@
+{% extends "main.html" %}
+{% block title %}Event Form{% endblock title %}
+{% load static %}
+{% block maincontent %}
+
+<section class="bg-gradient-to-r from-[#FFF6DB] to-[#FFFDF5] py-16">
+
+<div class="max-w-[900px] mx-auto bg-white shadow-xl rounded-xl p-10">
+    {% if messages %}
+<div class="max-w-[1200px] mx-auto mt-4 mb-4">
+
+    {% for message in messages %}
+
+    <div class="
+        flex items-center justify-between
+        px-6 py-4 rounded-lg shadow-md border
+        {% if message.tags == 'success' %}
+            bg-green-100 text-green-800 border-green-300
+        {% elif message.tags == 'error' %}
+            bg-red-100 text-red-800 border-red-300
+        {% elif message.tags == 'warning' %}
+            bg-yellow-100 text-yellow-800 border-yellow-300
+        {% else %}
+            bg-blue-100 text-blue-800 border-blue-300
+        {% endif %}
+    ">
+
+        <span class="font-medium">
+            {{ message }}
+        </span>
+
+        <button onclick="this.parentElement.remove()" 
+        class="ml-4 text-lg font-bold opacity-60 hover:opacity-100">
+            ✕
+        </button>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+{% endif %}
+<h2 class="text-3xl font-bold text-[#333333] mb-8 border-l-4 border-[#FFC953] pl-4">
+Create Event
+</h2>
+<form method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+{% csrf_token %}
+
+<!-- Event Name -->
+<div class="flex flex-col">
+<label class="text-sm font-semibold text-gray-600 mb-1">Event Name</label>
+{{ eventform.name }}
+</div>
+
+<!-- Category -->
+<div class="flex flex-col">
+<label class="text-sm font-semibold text-gray-600 mb-1">Category</label>
+{{ eventform.category }}
+</div>
+
+<!-- Date -->
+<div class="flex flex-col">
+<label class="text-sm font-semibold text-gray-600 mb-1">Date</label>
+{{ eventform.date }}
+</div>
+
+<!-- Time -->
+<div class="flex flex-col">
+<label class="text-sm font-semibold text-gray-600 mb-1">Time</label>
+{{ eventform.time }}
+</div>
+
+<!-- Location -->
+<div class="flex flex-col md:col-span-2">
+<label class="text-sm font-semibold text-gray-600 mb-1">Location</label>
+{{ eventform.location }}
+</div>
+
+<!-- Image -->
+<div class="flex flex-col md:col-span-2">
+<label class="text-sm font-semibold text-gray-600 mb-1">Event Image</label>
+{{ eventform.image }}
+</div>
+
+<!-- Description -->
+<div class="flex flex-col md:col-span-2">
+<label class="text-sm font-semibold text-gray-600 mb-1">Description</label>
+{{ eventform.description }}
+</div>
+
+<!-- Submit -->
+<div class="md:col-span-2">
+<button
+class="bg-[#FFC953] text-[#333333] font-semibold px-8 py-3 rounded-lg hover:bg-[#f4b92e] transition shadow-md">
+Create Event
+</button>
+</div>
+
+</form>
+</div>
+
+
+
+</section>
+
+{% endblock maincontent %}

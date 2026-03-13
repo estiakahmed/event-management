@@ -1,0 +1,161 @@
+{% extends "main.html" %}
+{% load static %}
+{% block maincontent %}
+
+
+<section class="max-w-[1200px] mx-auto px-4 py-12 border-t-2 border-[#FFC953]">
+
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-10 gap-4">
+
+    <!-- Title -->
+    <h1 class="text-3xl font-bold text-[#333333]">
+        Popular Events
+    </h1>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap gap-3">
+
+        <a href="{% url "eventurl" %}"
+        class="bg-[#FFC953] text-[#333333] font-medium px-4 py-2 rounded-md hover:bg-[#f4b92e] transition">
+            + Add Event
+        </a>
+
+        <a href="{% url "event_partipant" %}"
+        class="bg-[#333333] text-white font-medium px-4 py-2 rounded-md hover:bg-black transition">
+            + Add Participant
+        </a>
+
+        <a href="{% url "categoryurl" %}"
+        class="bg-white border border-[#333333] text-[#333333] font-medium px-4 py-2 rounded-md hover:bg-gray-100 transition">
+            + Add Category
+        </a>
+
+    </div>
+
+</div>
+
+
+    <!-- Category Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+
+        <a href="?type=all">
+            <div class="bg-white shadow-md rounded-lg p-6 text-center border-t-4 border-[#FFC953] hover:shadow-lg transition">
+            <h2 class="text-sm text-gray-500 mt-2">Total Events</h2>
+            <p class=" text-lg font-semibold text-[#333333]">{{total_events}}</p>
+        </div>
+
+        </a>
+        <a href="?type=participants">
+
+         <div class="bg-white shadow-md rounded-lg p-6 text-center border-t-4 border-[#FFC953] hover:shadow-lg transition">
+            <h2 class="text-sm text-gray-500 mt-2">Total Participation</h2>
+            <p class=" text-lg font-semibold text-[#333333]">{{total_participants}}</p>
+        </div>   
+        </a>
+        
+        <a href="?type=upcoming">
+        <div class="bg-white shadow-md rounded-lg p-6 text-center border-t-4 border-[#FFC953] hover:shadow-lg transition">
+            <h2 class="text-sm text-gray-500 mt-2">Upcaming Events</h2>
+            <p class=" text-lg font-semibold text-[#333333]">{{upcoming_events}}</p>
+        </div>
+        </a>
+        <a href="?type=past">
+        <div class="bg-white shadow-md rounded-lg p-6 text-center border-t-4 border-[#FFC953] hover:shadow-lg transition">
+            <h2 class="text-sm text-gray-500 mt-2">Past Events</h2>
+            <p class=" text-lg font-semibold text-[#333333]">{{past_events}}</p>
+        </div>
+        </a>
+    </div>
+
+
+    <!-- Events List -->
+    <div class="space-y-6">
+        {% if events %}
+        {% for event in events %}
+        <!-- Event Row -->
+        <div class="bg-gray-50 rounded-lg shadow-sm hover:shadow-md transition p-5 flex flex-col md:flex-row items-center gap-6">
+
+            <img src="{{event.image.url}}"
+                 alt="event"
+                 class="w-full md:w-[140px] h-[100px] object-cover rounded">
+
+            <div class="flex-1">
+
+                <h3 class="text-lg font-semibold text-[#333333]">
+                    {{event.name}}
+                </h3>
+
+                <p class="text-sm text-[#FFC953] mt-1 font-medium">
+                    {{event.date}}
+                </p>
+
+                <p class="text-sm text-gray-600 mt-2">
+                    {{event.description}}
+                </p>
+
+            </div>
+             <a href="{% url "event_view" event.id %}">
+            <button class="bg-[#333333] text-white px-4 py-2 rounded hover:bg-black transition">
+                View
+            </button>
+            </a>
+             <a href="{% url "delete_event" event.id %}">
+            <button class="bg-[#FFC953] text-white px-4 py-2 rounded hover:bg-black transition">
+                Delete
+            </button>
+            </a>
+             <a href="{% url "update_event" event.id %}">
+            <button class="bg-[#FFC953] text-white px-4 py-2 rounded hover:bg-black transition">
+                Update
+            </button>
+            </a>
+
+        </div>
+        
+        {% endfor %}
+        {% endif %}
+
+        {% if participants %}
+{% for participant in participants %}
+
+<div class="bg-white rounded-xl shadow-sm hover:shadow-md transition p-5 flex flex-col md:flex-row items-center gap-6">
+
+    
+
+    <!-- Content -->
+    <div class="flex-1">
+
+        <h3 class="text-lg font-semibold text-[#333333]">
+            {{ participant.name }}
+        </h3>
+
+        <p class="text-sm text-[#FFC953] mt-1 font-medium">
+            {{ participant.email }}
+        </p>
+
+        <p class="text-sm text-gray-600 mt-2">
+            Registered for {{ participant.event.count }} event(s)
+        </p>
+
+    </div>
+
+    <!-- Button -->
+    
+    <button  class="bg-[#333333] text-white px-4 py-2 rounded hover:bg-black transition">
+                View
+            </button>
+
+</div>
+
+{% endfor %}
+{% endif %}
+        
+
+
+       
+
+    </div>
+
+</section>
+
+{% endblock maincontent %}
