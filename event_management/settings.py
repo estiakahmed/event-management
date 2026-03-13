@@ -25,7 +25,9 @@ SECRET_KEY = 'django-insecure-o5m+)z!l56)cn=$azk2+1bgyk7!u7f_9ix7@ml*j52ejfy0xh)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
+CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com', 'http://127.0.0.1:8000']
+
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
