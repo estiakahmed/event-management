@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static "css/toastify.css" %}">
 
 <style>
 body{
@@ -41,12 +42,61 @@ body{
 
     <!-- Navigation -->
     <nav id="menu" class="hidden md:flex gap-8 text-[#333333] font-medium">
-        <a href="{% url "homepage" %}" class="hover:text-[#FFC953] transition">Home</a>
-        <a href="#" class="hover:text-[#FFC953] transition">Tasks</a>
-        <a href="#" class="hover:text-[#FFC953] transition">Events</a>
-        <a href="#" class="hover:text-[#FFC953] transition">Locations</a>
-        <a href="{% url "dashboard" %}" class="hover:text-[#FFC953] transition">Dashboard</a>
-    </nav>
+
+    <a href="{% url 'homepage' %}" class="hover:text-[#FFC953]">Home</a>
+
+    {% if user.is_authenticated %}
+
+        <!-- Get user role -->
+        {% with user.groups.first.name as role %}
+
+            <!-- Organizer -->
+            {% if role == "Organizer" %}
+                <a href="{% url 'eventurl' %}" class="hover:text-[#FFC953]">
+                    Manage Events
+                </a>
+
+                <a href="{% url 'categoryurl' %}" class="hover:text-[#FFC953]">
+                    Categories
+                </a>
+
+            {% endif %}
+
+            <!-- Participant -->
+            {% if role == "Participant" %}
+                <a href="{% url 'homepage' %}" class="hover:text-[#FFC953]">
+                    Events
+                </a>
+
+                <a href="{% url 'participant_dashboard' %}" class="hover:text-[#FFC953]">
+                    My RSVP
+                </a>
+            {% endif %}
+
+            <!-- Admin -->
+            {% if role == "Admin" %}
+                <a href="{% url 'dashboard' %}" class="hover:text-[#FFC953]">
+                    Admin Dashboard
+                </a>
+
+                <a href="{% url 'user_management' %}" class="hover:text-[#FFC953]">
+                    Manage Users
+                </a>
+            {% endif %}
+
+        {% endwith %}
+
+        <!-- Logout -->
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="hover:text-red-500 cursor-pointer">Logout</button>
+        </form>
+
+    {% else %}
+        <a href="{% url 'login' %}" class="hover:text-[#FFC953]">Login</a>
+    {% endif %}
+
+</nav>
 
 </header>
 
@@ -98,6 +148,26 @@ menuBtn.addEventListener("click", () => {
     }
 
 });
+</script>
+<script src="{% static 'js/toastify.js' %}"></script>
+<script>
+    {% if messages %}
+        {% for message in messages %}
+            Toastify({
+                text: "{{ message|escapejs }}",
+                duration: 3000,
+                gravity: "top",
+                position: "right",
+                close: true,
+
+                style: {
+                    background:
+                        "{% if message.tags == 'success' %}#22c55e{% elif message.tags == 'error' %}#ef4444{% elif message.tags == 'warning' %}#facc15{% else %}#3b82f6{% endif %}",
+                }
+
+            }).showToast();
+        {% endfor %}
+    {% endif %}
 </script>
 
 </body>

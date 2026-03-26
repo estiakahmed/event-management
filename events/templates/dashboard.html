@@ -20,9 +20,9 @@
             + Add Event
         </a>
 
-        <a href="{% url "event_partipant" %}"
+        <a href="{% url "user_management" %}"
         class="bg-[#333333] text-white font-medium px-4 py-2 rounded-md hover:bg-black transition">
-            + Add Participant
+            User and Roles
         </a>
 
         <a href="{% url "categoryurl" %}"
@@ -30,10 +30,20 @@
             + Add Category
         </a>
 
+        <a href="{% url "create_group" %}"
+        class="bg-[#333333] text-white font-medium px-4 py-2 rounded-md hover:bg-black transition">
+            Create New Role
+        </a>
+
+
+
     </div>
 
 </div>
+{% for user in  users%}
+{{user.first_name}} role is {{user.groups.first.name}} </br>
 
+{% endfor %}
 
     <!-- Category Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">

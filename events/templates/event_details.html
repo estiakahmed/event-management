@@ -41,6 +41,14 @@
             </p>
 
         </div>
+        <form method="POST" action="{% url 'rsvp_event' event.id %}">
+    {% csrf_token %}
+
+    <button class="bg-[#FFC953] px-6 py-2 rounded">
+        RSVP
+    </button>
+
+</form>
 
         <!-- Divider -->
         <div class="border-t my-6"></div>

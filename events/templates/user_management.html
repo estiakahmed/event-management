@@ -1,0 +1,119 @@
+{% extends "main.html" %}
+{% block title %}User Management{% endblock %}
+
+{% block maincontent %}
+
+<section class="max-w-[1100px] mx-auto px-4 py-12 border-t-2 border-[#FFC953]">
+
+    <!-- Title -->
+    <h1 class="text-3xl font-bold text-[#333333] mb-8 border-l-4 border-[#FFC953] pl-4">
+        User Role Management
+    </h1>
+
+    
+
+    <!-- Table -->
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+
+        <table class="w-full text-left">
+
+            <!-- Table Head -->
+            <thead class="bg-[#FFC953] text-[#333333]">
+                <tr>
+                    <th class="p-4">Username</th>
+                    <th class="p-4">Email</th>
+                    <th class="p-4">Role</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 text-center">Actions</th>
+                </tr>
+            </thead>
+
+            <!-- Table Body -->
+            <tbody>
+
+                {% for user in users %}
+                <tr class="border-b hover:bg-gray-50">
+
+                    <!-- Username -->
+                    <td class="p-4 font-medium">
+                        {{ user.username }}
+                    </td>
+
+                    <!-- Email -->
+                    <td class="p-4 text-sm text-gray-600">
+                        {{ user.email }}
+                    </td>
+
+                    <!-- Role Dropdown -->
+                    <td class="p-4">
+
+                        <form method="POST" action="{% url 'change_user_role' user.id %}">
+                            {% csrf_token %}
+
+                            <select name="group"
+                                class="border-2 border-gray-200 rounded-lg px-3 py-1 text-sm focus:ring-2 focus:ring-[#FFC953]">
+
+                                {% for group in groups %}
+                                    <option value="{{ group.id }}"
+                                        {% if user.groups.first.id == group.id %}selected{% endif %}>
+                                        {{ group.name }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                            <button type="submit"
+                                class="ml-2 bg-[#FFC953] px-2 py-1 rounded text-xs hover:bg-[#f4b92e] transition">
+                                Save
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                    <!-- Status -->
+                    <td class="p-4">
+                        {% if user.is_active %}
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                                Active
+                            </span>
+                        {% else %}
+                            <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+                                Inactive
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="p-4 text-center space-x-2">
+
+                        <!-- Activate -->
+                        {% if not user.is_active %}
+                        <a href="{% url "activate_user" user.id%}"
+                           class="bg-green-500 text-white px-3 py-1 rounded text-sm hover:bg-green-600 transition">
+                            Activate
+                        </a>
+                        {% endif %}
+
+                        <!-- Deactivate -->
+                        {% if user.is_active %}
+                        <a href="{% url "deactivate_user" user.id%}"
+                           class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600 transition">
+                            Deactivate
+                        </a>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

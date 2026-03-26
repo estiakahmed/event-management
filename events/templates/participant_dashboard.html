@@ -1,0 +1,32 @@
+<!-- participant_dashboard.html -->
+
+{% extends "main.html" %}
+{% block maincontent %}
+
+<section class="max-w-[1200px] mx-auto px-4 py-12 border-t-2 border-[#FFC953]">
+
+<h1 class="text-3xl font-bold text-[#333333] mb-8">
+    My Events (RSVP)
+</h1>
+
+{% for event in events %}
+<div class="bg-white shadow-md rounded-lg p-5 flex justify-between items-center mb-4">
+
+    <div>
+        <h3 class="font-semibold text-[#333333]">{{ event.name }}</h3>
+        <p class="text-sm text-[#FFC953]">{{ event.date }}</p>
+    </div>
+
+    <a href="{% url 'event_view' event.id %}"
+       class="bg-[#333333] text-white px-4 py-2 rounded">
+        View
+    </a>
+
+</div>
+{% empty %}
+<p class="text-gray-500">You have not RSVP’d any events yet.</p>
+{% endfor %}
+
+</section>
+
+{% endblock %}

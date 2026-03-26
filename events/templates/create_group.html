@@ -1,0 +1,115 @@
+{% extends "main.html" %}
+{% block maincontent %}
+
+<section class="max-w-[1200px] mx-auto py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+    <!-- LEFT SIDE (FORM) -->
+    <div class="md:col-span-2">
+
+        <h2 class="text-2xl font-bold mb-6 border-l-4 border-[#FFC953] pl-4">
+            Create New Role
+        </h2>
+
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+
+            <!-- Group Name -->
+            <div>
+                <label class="font-semibold">Group Name</label>
+                {{ form.name }}
+            </div>
+
+            <!-- Permissions -->
+            <div class="border p-4 rounded-lg max-h-[400px] overflow-y-scroll space-y-4">
+
+                {% for model, perms in grouped_permissions.items %}
+                <div>
+                    <h3 class="font-semibold text-[#333333] mb-2 capitalize">
+                        {{ model }} Permissions
+                    </h3>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        {% for perm in perms %}
+                        <label class="flex items-center gap-2 text-sm bg-gray-50 p-2 rounded hover:bg-[#FFF6DB] transition">
+
+                            <input type="checkbox" name="permissions" value="{{ perm.id }}"
+    {% if perm in form.instance.permissions.all %}checked{% endif %}>
+
+                            <span>
+                                {{ perm.name|cut:"Can " }}
+                            </span>
+
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <button class="bg-[#FFC953] px-6 py-2 rounded">
+
+    {% if form.instance.pk %}
+        Update Role
+    {% else %}
+        Create Role
+    {% endif %}
+
+</button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT SIDE (GROUP LIST) -->
+    <div>
+
+        <h2 class="text-xl font-semibold mb-4 text-[#333333]">
+            Existing Roles
+        </h2>
+
+        <div class="space-y-3">
+
+            {% for group in groups %}
+<div class="bg-white shadow-md rounded-lg p-4 border-l-4 border-[#FFC953]">
+
+    <div class="flex justify-between items-center">
+
+        <div>
+            <h3 class="font-semibold text-[#333333]">
+                {{ group.name }}
+            </h3>
+
+            <p class="text-sm text-gray-500">
+                {{ group.permissions.count }} permissions
+            </p>
+        </div>
+
+        <div class="flex gap-2">
+
+            <!-- Edit -->
+            <a href="{% url 'edit_group' group.id %}"
+               class="bg-[#FFC953] px-3 py-1 rounded text-sm hover:bg-[#f4b92e]">
+                Edit
+            </a>
+
+            <!-- Delete -->
+            <a href="{% url 'delete_group' group.id %}"
+               class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                Delete
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+{% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

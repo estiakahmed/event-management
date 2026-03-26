@@ -1,0 +1,50 @@
+{% extends "main.html" %}
+{% block title %}Login{% endblock title %}
+{% block maincontent %}
+
+<section class="bg-gradient-to-r from-[#FFF6DB] to-[#FFFDF5] py-16">
+
+<div class="max-w-[500px] mx-auto bg-white shadow-xl rounded-xl p-10">
+
+   
+
+    <h2 class="text-3xl font-bold text-[#333333] mb-8 border-l-4 border-[#FFC953] pl-4">
+        Login
+    </h2>
+
+    <form method="POST" class="space-y-6">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div>
+            <label class="text-sm font-semibold text-gray-600">Username</label>
+            <input type="text" name="username"
+                class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#FFC953] outline-none" required>
+        </div>
+
+        <!-- Password -->
+        <div>
+            <label class="text-sm font-semibold text-gray-600">Password</label>
+            <input type="password" name="password"
+                class="w-full mt-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#FFC953] outline-none" required>
+        </div>
+
+        <!-- Submit -->
+        <button class="w-full bg-[#FFC953] text-[#333333] font-semibold px-8 py-3 rounded-lg hover:bg-[#f4b92e] transition shadow-md">
+            Login
+        </button>
+
+        <!-- Signup Redirect -->
+        <p class="text-center text-sm text-gray-600">
+            Don’t have an account?
+            <a href="{% url 'signup' %}" class="text-[#FFC953] font-semibold hover:underline">
+                Signup
+            </a>
+        </p>
+
+    </form>
+</div>
+
+</section>
+
+{% endblock %}
